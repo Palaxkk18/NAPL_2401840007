@@ -1,0 +1,164 @@
+
+// 1. DOMAIN MODEL USING CLASSES AND NULL-SAFE PROPERTIES
+
+data class Student(
+    val name: String,
+    val age: Int,
+    val email: String?
+)
+
+data class Course(
+    val courseName: String,
+    val fee: Int,
+    val instructor: String?
+)
+
+data class Registration(
+    val student: Student,
+    val course: Course,
+    val marks: Int?
+)
+
+
+// 2. EXTENSION FUNCTIONS
+
+// Extension function to check student email
+fun Student.hasEmail(): Boolean {
+    return email != null
+}
+
+// Extension function to calculate grade
+fun Registration.getGrade(): String {
+    val score = marks ?: 0
+
+    return when {
+        score >= 90 -> "A"
+        score >= 75 -> "B"
+        score >= 60 -> "C"
+        score >= 40 -> "D"
+        else -> "Fail"
+    }
+}
+
+
+// 3. DSL FOR COURSE REPORT GENERATION
+
+class CourseReport {
+    private val details = mutableListOf<String>()
+
+    fun title(name: String) {
+        details.add("Report: $name")
+    }
+
+    fun section(name: String, content: String) {
+        details.add("$name: $content")
+    }
+
+    fun build(): String {
+        return details.joinToString("\n")
+    }
+}
+
+// DSL function
+fun courseReport(block: CourseReport.() -> Unit): String {
+    val report = CourseReport()
+    report.block()
+    return report.build()
+}
+
+
+// 4. MAIN FUNCTION
+
+fun main() {
+
+    val course1 = Course("Kotlin Programming", 5000, "Mr. Sharma")
+    val course2 = Course("Java Programming", 4500, "Ms. Verma")
+    val course3 = Course("Python Programming", 4000, null)
+
+    val registrations = listOf(
+        Registration(
+            Student("Palak", 19, "palak@gmail.com"),
+            course1, 95
+        ),
+        Registration(
+            Student("Rahul", 20, "rahul@gmail.com"),
+            course2, 82
+        ),
+        Registration(
+            Student("Sneha", 19, null),
+            course1, 68
+        ),
+        Registration(
+            Student("Aman", 21, "aman@gmail.com"),
+            course3, 55
+        )
+    )
+
+
+    // 5. FUNCTIONAL COLLECTION OPERATIONS
+
+    // MAP: Get student names
+    val studentNames = registrations.map { it.student.name }
+    println("Student Names: $studentNames")
+
+
+    // FILTER: Students scoring above 70
+    val topStudents = registrations.filter {
+        (it.marks ?: 0) > 70
+    }
+
+    println("\nStudents scoring above 70:")
+    topStudents.forEach {
+        println("${it.student.name} - ${it.marks}")
+    }
+
+
+    // REDUCE: Calculate total course fees
+    val totalFees = registrations
+        .map { it.course.fee }
+        .reduce { total, fee -> total + fee }
+
+    println("\nTotal Fees: Rs. $totalFees")
+
+
+    // GROUPBY: Group registrations by course
+    val groupedCourses = registrations.groupBy {
+        it.course.courseName
+    }
+
+    println("\nStudents grouped by course:")
+    groupedCourses.forEach { (course, students) ->
+        println("$course: ${students.map { it.student.name }}")
+    }
+
+
+    // 6. USING EXTENSION FUNCTIONS
+
+    println("\nExtension Functions:")
+
+    registrations.forEach {
+        println(
+            "${it.student.name}: Email Available = ${it.student.hasEmail()}, " +
+            "Grade = ${it.getGrade()}"
+        )
+    }
+
+
+    // 7. GENERATING REPORT USING DSL
+
+    val report = courseReport {
+        title("Course Registration System")
+
+        section("Total Registrations", registrations.size.toString())
+
+        section("Total Fees", "Rs. $totalFees")
+
+        section("Available Courses", groupedCourses.size.toString())
+
+        section("Top Students", topStudents.map {
+            it.student.name
+        }.joinToString(", "))
+    }
+
+    println("\n$report")
+}
