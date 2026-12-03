@@ -19,8 +19,8 @@ fun applyOperation(numbers: List<Int>, operation: (Int) -> Int) {
 }
 
 fun main() {
-    greet("Aditya")
-    greet("Aditya", "Good morning", "Delhi")
+    greet("Palak")
+    greet("Palak", "Good morning", "Delhi")
 
     println("Sum: ${add(b = 20, a = 10)}")
 

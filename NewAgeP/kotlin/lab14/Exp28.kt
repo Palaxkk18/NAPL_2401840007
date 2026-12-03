@@ -1,4 +1,3 @@
-
 fun main() {
     val nonNullable: String = "Kotlin"
     var nullable: String? = "Programming"

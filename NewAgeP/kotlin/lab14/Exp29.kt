@@ -43,10 +43,11 @@ fun main() {
     println("Reduce: $reduced")
 
     val students = listOf(
-        Student("Aditya", 85.0),
-        Student("Akansh", 72.0),
-        Student("Naman", 92.0),
-        Student("Kartkieya", 65.0)
+    Student("Palak", 92.0),
+    Student("Sneha", 70.0),
+    Student("Kritika", 85.0),
+    Student("Nikita", 65.0)
+
     )
 
     val sortedStudents = students.sortedByDescending { it.percentage }

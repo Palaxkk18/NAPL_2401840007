@@ -1,7 +1,3 @@
-
-;; Lab 10 - Q1
-;; Clojure Core Immutable Data Structures
-
 (println "===== LIST OPERATIONS =====")
 
 (def my-list '(10 20 30 40))
@@ -26,7 +22,7 @@
 
 (println "\n===== MAP OPERATIONS =====")
 
-(def my-map {:name "Aditya" :age 19 :city "Gurugram"})
+(def my-map {:name "Palak" :age 19 :city "Delhi"})
 
 (println "Original Map:" my-map)
 (println "After Assoc:" (assoc my-map :age 20))

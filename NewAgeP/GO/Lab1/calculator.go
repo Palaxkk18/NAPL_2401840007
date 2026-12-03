@@ -1,32 +1,3 @@
-/* Declare two integer and two float variables and perform addition,
-subtraction, and multiplication using integer and floating-point types. */
-/*package main
-
-import "fmt"
-
-func main() {
-	intA := 12
-	intB := 4
-	floatA := 10.5
-	floatB := 2.5
-
-	fmt.Println("Integer Operations:")
-	fmt.Printf("%d + %d = %d\n", intA, intB, intA+intB)
-	fmt.Printf("%d - %d = %d\n", intA, intB, intA-intB)
-	fmt.Printf("%d * %d = %d\n", intA, intB, intA*intB)
-
-	fmt.Println()
-	fmt.Println("Floating-Point Operations:")
-	fmt.Printf("%.2f + %.2f = %.2f\n", floatA, floatB, floatA+floatB)
-	fmt.Printf("%.2f - %.2f = %.2f\n", floatA, floatB, floatA-floatB)
-	fmt.Printf("%.2f * %.2f = %.2f\n", floatA, floatB, floatA*floatB)
-}
-*/
-/* Accept numeric input.
-Perform addition, subtraction, and multiplication using integer types.
-Perform addition, subtraction, and multiplication using floating-point types.
-Use if statements and loops to validate the input (reject non-numeric or out-of-range values) and handle different scenarios */
-
 package main
 
 import "fmt"
